@@ -15,10 +15,10 @@ class Migration1730400100AddProductIdToSearchTarget extends MigrationStep
     public function update(Connection $connection): void
     {
         $columnExists = $connection->fetchOne(
-            "SELECT COUNT(*) FROM information_schema.COLUMNS
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
              WHERE TABLE_SCHEMA = DATABASE()
-             AND TABLE_NAME = 'bepo_turbo_suggest_target'
-             AND COLUMN_NAME = 'product_id'"
+             AND TABLE_NAME = \'bepo_turbo_suggest_target\'
+             AND COLUMN_NAME = \'product_id\''
         );
 
         if ($columnExists) {

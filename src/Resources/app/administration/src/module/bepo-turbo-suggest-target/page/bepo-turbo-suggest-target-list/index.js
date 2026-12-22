@@ -8,9 +8,7 @@ Component.register('bepo-turbo-suggest-target-list', {
 
     inject: ['repositoryFactory'],
 
-    mixins: [
-        Mixin.getByName('listing')
-    ],
+    mixins: [Mixin.getByName('listing')],
 
     data() {
         return {
@@ -20,13 +18,13 @@ Component.register('bepo-turbo-suggest-target-list', {
             sortBy: 'priority',
             sortDirection: 'DESC',
             showDeleteModal: null,
-            total: 0
+            total: 0,
         };
     },
 
     metaInfo() {
         return {
-            title: this.$createTitle()
+            title: this.$createTitle(),
         };
     },
 
@@ -42,45 +40,53 @@ Component.register('bepo-turbo-suggest-target-list', {
                     dataIndex: 'title',
                     label: this.$tc('bepo-turbo-suggest.list.columnTitle'),
                     allowResize: true,
-                    primary: true
+                    primary: true,
                 },
                 {
                     property: 'category.name',
                     dataIndex: 'category.name',
                     label: this.$tc('bepo-turbo-suggest.list.columnCategory'),
-                    allowResize: true
+                    allowResize: true,
                 },
                 {
                     property: 'landingPage.name',
                     dataIndex: 'landingPage.name',
-                    label: this.$tc('bepo-turbo-suggest.list.columnLandingPage'),
-                    allowResize: true
+                    label: this.$tc(
+                        'bepo-turbo-suggest.list.columnLandingPage'
+                    ),
+                    allowResize: true,
                 },
                 {
                     property: 'product.productNumber',
                     dataIndex: 'product.productNumber',
-                    label: this.$tc('bepo-turbo-suggest.list.columnProductNumber'),
-                    allowResize: true
+                    label: this.$tc(
+                        'bepo-turbo-suggest.list.columnProductNumber'
+                    ),
+                    allowResize: true,
                 },
                 {
                     property: 'salesChannel.name',
                     dataIndex: 'salesChannel.name',
-                    label: this.$tc('bepo-turbo-suggest.list.columnSalesChannel'),
-                    allowResize: true
+                    label: this.$tc(
+                        'bepo-turbo-suggest.list.columnSalesChannel'
+                    ),
+                    allowResize: true,
                 },
                 {
                     property: 'priority',
                     dataIndex: 'priority',
                     label: this.$tc('bepo-turbo-suggest.list.columnPriority'),
                     allowResize: true,
-                    align: 'center'
-                }
+                    align: 'center',
+                },
             ];
-        }
+        },
     },
 
     created() {
-        this.repository = this.repositoryFactory.create('bepo_turbo_suggest_target');
+        this.repository = this.repositoryFactory.create(
+            'bepo_turbo_suggest_target'
+        );
         this.getList();
     },
 
@@ -129,6 +135,6 @@ Component.register('bepo-turbo-suggest-target-list', {
 
         onInlineEditCancel() {
             this.getList();
-        }
-    }
+        },
+    },
 });

@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - The language of a search term is now optional. Search terms without a language match in all languages
 - Updated READMEs and plugin descriptions to the current behavior
+- The plugin now declares its dependency on `shopware/storefront`
+- Image styles of the suggestions moved from the template to SCSS (classes `bepo-turbo-suggest-image` and `bepo-turbo-suggest-image-media`)
+- Migrated service configuration to YAML and resolved all `shopware-cli extension validate` findings
 
 ### Fixed
 - Save button of a search target no longer stays on the checkmark after saving

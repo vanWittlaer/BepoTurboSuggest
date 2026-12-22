@@ -24,10 +24,9 @@
                            title="{{ targetTitle }}">
                             {% block layout_search_suggest_turbo_target_image %}
                                 {% if target.media and target.media.url %}
-                                    <div class="me-3" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                    <div class="bepo-turbo-suggest-image me-3">
                                         {% set attributes = {
-                                            class: 'rounded',
-                                            style: 'width: 50px; height: 50px; object-fit: cover;',
+                                            class: 'bepo-turbo-suggest-image-media rounded',
                                             title: (target.media.translated.title ?: ''),
                                             alt: (target.media.translated.alt ?: '')
                                         } %}

@@ -2,16 +2,14 @@ import template from './bepo-turbo-suggest-target-detail.html.twig';
 
 const { Component, Mixin } = Shopware;
 const { Criteria } = Shopware.Data;
-const { mapPropertyErrors} = Component.getComponentHelper();
+const { mapPropertyErrors } = Component.getComponentHelper();
 
 Component.register('bepo-turbo-suggest-target-detail', {
     template,
 
     inject: ['repositoryFactory'],
 
-    mixins: [
-        Mixin.getByName('notification')
-    ],
+    mixins: [Mixin.getByName('notification')],
 
     data() {
         return {
@@ -20,13 +18,13 @@ Component.register('bepo-turbo-suggest-target-detail', {
             isSaveSuccessful: false,
             processSuccess: false,
             showTermModal: false,
-            currentTerm: null
+            currentTerm: null,
         };
     },
 
     metaInfo() {
         return {
-            title: this.$createTitle(this.identifier)
+            title: this.$createTitle(this.identifier),
         };
     },
 
@@ -48,7 +46,10 @@ Component.register('bepo-turbo-suggest-target-detail', {
         },
 
         isSystemDefaultLanguage() {
-            return Shopware.Context.api.languageId === Shopware.Context.api.systemLanguageId;
+            return (
+                Shopware.Context.api.languageId ===
+                Shopware.Context.api.systemLanguageId
+            );
         },
 
         ...mapPropertyErrors('searchTarget', [
@@ -59,7 +60,7 @@ Component.register('bepo-turbo-suggest-target-detail', {
             'landingPageId',
             'productId',
             'salesChannelId',
-            'priority'
+            'priority',
         ]),
 
         termColumns() {
@@ -70,23 +71,25 @@ Component.register('bepo-turbo-suggest-target-detail', {
                     label: this.$tc('bepo-turbo-suggest.detail.columnTerm'),
                     allowResize: true,
                     primary: true,
-                    editable: true
+                    editable: true,
                 },
                 {
                     property: 'language.name',
                     dataIndex: 'language.name',
                     label: this.$tc('bepo-turbo-suggest.detail.columnLanguage'),
-                    allowResize: true
+                    allowResize: true,
                 },
                 {
                     property: 'active',
                     dataIndex: 'active',
-                    label: this.$tc('bepo-turbo-suggest.detail.columnTermActive'),
+                    label: this.$tc(
+                        'bepo-turbo-suggest.detail.columnTermActive'
+                    ),
                     allowResize: true,
-                    align: 'center'
-                }
+                    align: 'center',
+                },
             ];
-        }
+        },
     },
 
     watch: {
@@ -109,7 +112,7 @@ Component.register('bepo-turbo-suggest-target-detail', {
                 this.searchTarget.categoryId = null;
                 this.searchTarget.landingPageId = null;
             }
-        }
+        },
     },
 
     created() {
@@ -137,7 +140,8 @@ Component.register('bepo-turbo-suggest-target-detail', {
             criteria.addAssociation('media');
             criteria.addAssociation('searchTerms.language');
 
-            this.searchTargetRepository.get(this.$route.params.id, Shopware.Context.api, criteria)
+            this.searchTargetRepository
+                .get(this.$route.params.id, Shopware.Context.api, criteria)
                 .then((entity) => {
                     this.searchTarget = entity;
                     this.isLoading = false;
@@ -147,14 +151,19 @@ Component.register('bepo-turbo-suggest-target-detail', {
         onSave() {
             this.isLoading = true;
 
-            return this.searchTargetRepository.save(this.searchTarget, Shopware.Context.api)
+            return this.searchTargetRepository
+                .save(this.searchTarget, Shopware.Context.api)
                 .then(() => {
                     this.isSaveSuccessful = true;
                     this.isLoading = false;
 
                     if (this.isCreateMode) {
                         // Reload once the route has the id, otherwise the next save would try to create the target again
-                        this.$router.push({ name: 'bepo.turbo.suggest.target.detail', params: { id: this.searchTarget.id } })
+                        this.$router
+                            .push({
+                                name: 'bepo.turbo.suggest.target.detail',
+                                params: { id: this.searchTarget.id },
+                            })
                             .then(() => this.loadEntityData());
                         return;
                     }
@@ -173,7 +182,9 @@ Component.register('bepo-turbo-suggest-target-detail', {
         onAddTerm() {
             if (!this.searchTarget || !this.searchTarget.id) {
                 this.createNotificationError({
-                    message: this.$tc('bepo-turbo-suggest.detail.errorSaveTargetFirst')
+                    message: this.$tc(
+                        'bepo-turbo-suggest.detail.errorSaveTargetFirst'
+                    ),
                 });
                 return;
             }
@@ -195,44 +206,57 @@ Component.register('bepo-turbo-suggest-target-detail', {
             const normalize = (value) => value.trim().toLowerCase();
 
             return this.searchTarget.searchTerms.some((other) => {
-                return other.id !== term.id
-                    && normalize(other.term) === normalize(term.term)
-                    && (other.languageId ?? null) === (term.languageId ?? null);
+                return (
+                    other.id !== term.id &&
+                    normalize(other.term) === normalize(term.term) &&
+                    (other.languageId ?? null) === (term.languageId ?? null)
+                );
             });
         },
 
         onSaveTerm() {
             if (!this.currentTerm.term) {
                 this.createNotificationError({
-                    message: this.$tc('bepo-turbo-suggest.detail.errorTermRequired')
+                    message: this.$tc(
+                        'bepo-turbo-suggest.detail.errorTermRequired'
+                    ),
                 });
                 return;
             }
 
             if (this.isDuplicateTerm(this.currentTerm)) {
                 this.createNotificationError({
-                    message: this.$tc('bepo-turbo-suggest.detail.errorTermDuplicate')
+                    message: this.$tc(
+                        'bepo-turbo-suggest.detail.errorTermDuplicate'
+                    ),
                 });
                 return;
             }
 
             this.isLoading = true;
 
-            this.searchTermRepository.save(this.currentTerm, Shopware.Context.api).then(() => {
-                this.createNotificationSuccess({
-                    message: this.$tc('bepo-turbo-suggest.detail.successTermSaved')
-                });
+            this.searchTermRepository
+                .save(this.currentTerm, Shopware.Context.api)
+                .then(() => {
+                    this.createNotificationSuccess({
+                        message: this.$tc(
+                            'bepo-turbo-suggest.detail.successTermSaved'
+                        ),
+                    });
 
-                this.showTermModal = false;
-                this.currentTerm = null;
+                    this.showTermModal = false;
+                    this.currentTerm = null;
 
-                this.loadEntityData();
-            }).catch(() => {
-                this.isLoading = false;
-                this.createNotificationError({
-                    message: this.$tc('global.notification.notificationSaveErrorMessage')
+                    this.loadEntityData();
+                })
+                .catch(() => {
+                    this.isLoading = false;
+                    this.createNotificationError({
+                        message: this.$tc(
+                            'global.notification.notificationSaveErrorMessage'
+                        ),
+                    });
                 });
-            });
         },
 
         onCancelTerm() {
@@ -241,16 +265,23 @@ Component.register('bepo-turbo-suggest-target-detail', {
         },
 
         onDeleteTerm(term) {
-            this.searchTermRepository.delete(term.id, Shopware.Context.api).then(() => {
-                this.createNotificationSuccess({
-                    message: this.$tc('global.notification.notificationDeleteSuccessMessage')
+            this.searchTermRepository
+                .delete(term.id, Shopware.Context.api)
+                .then(() => {
+                    this.createNotificationSuccess({
+                        message: this.$tc(
+                            'global.notification.notificationDeleteSuccessMessage'
+                        ),
+                    });
+                    this.loadEntityData();
+                })
+                .catch(() => {
+                    this.createNotificationError({
+                        message: this.$tc(
+                            'global.notification.notificationDeleteErrorMessage'
+                        ),
+                    });
                 });
-                this.loadEntityData();
-            }).catch(() => {
-                this.createNotificationError({
-                    message: this.$tc('global.notification.notificationDeleteErrorMessage')
-                });
-            });
         },
 
         saveOnLanguageChange() {
@@ -263,6 +294,6 @@ Component.register('bepo-turbo-suggest-target-detail', {
 
         onChangeLanguage() {
             this.loadEntityData();
-        }
-    }
+        },
+    },
 });

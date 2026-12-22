@@ -1,6 +1,6 @@
 {
     "name": "bepo/turbo-suggest",
-    "description": "Enhance your search experience by displaying categories, landing pages and products prominently in the search suggestions, making it easier for customers to find what they're looking for.",
+    "description": "Enhance your search experience by displaying categories, landing pages and products prominently in the search suggestions, helping customers find what they're looking for.",
     "type": "shopware-platform-plugin",
     "version": "0.2.0",
     "license": "MIT",
@@ -10,7 +10,8 @@
         }
     ],
     "require": {
-        "shopware/core": "~6.6.10 || ~6.7.0"
+        "shopware/core": "~6.6.10 || ~6.7.0",
+        "shopware/storefront": "~6.6.10 || ~6.7.0"
     },
     "extra": {
         "shopware-plugin-class": "Bepo\\TurboSuggest\\BepoTurboSuggest",
@@ -20,8 +21,8 @@
             "en-GB": "Turbo Search Suggests"
         },
         "description": {
-            "de-DE": "Verbessern Sie Ihr Sucherlebnis, indem Sie Kategorien, Landing Pages und Produkte prominent in den Suchvorschlägen anzeigen und Ihren Kunden so die Suche nach dem Gewünschten erleichtern.",
-            "en-GB": "Enhance your search experience by displaying categories, landing pages and products prominently in the search suggestions, making it easier for customers to find what they're looking for."
+            "de-DE": "Verbessern Sie Ihr Sucherlebnis, indem Sie Kategorien, Landing Pages und Produkte prominent in den Suchvorschlägen anzeigen und Ihren Kunden die Suche nach dem Gewünschten erleichtern.",
+            "en-GB": "Enhance your search experience by displaying categories, landing pages and products prominently in the search suggestions, helping customers find what they're looking for."
         },
         "manufacturerLink": {
             "de-DE": "https://www.poensgen.de",

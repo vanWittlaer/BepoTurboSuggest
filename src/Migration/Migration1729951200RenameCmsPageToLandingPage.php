@@ -15,10 +15,10 @@ class Migration1729951200RenameCmsPageToLandingPage extends MigrationStep
     public function update(Connection $connection): void
     {
         $columnExists = $connection->fetchOne(
-            "SELECT COUNT(*) FROM information_schema.COLUMNS
+            'SELECT COUNT(*) FROM information_schema.COLUMNS
             WHERE TABLE_SCHEMA = DATABASE()
-            AND TABLE_NAME = 'bepo_turbo_suggest_target'
-            AND COLUMN_NAME = 'cms_page_id'"
+            AND TABLE_NAME = \'bepo_turbo_suggest_target\'
+            AND COLUMN_NAME = \'cms_page_id\''
         );
 
         if ($columnExists) {
@@ -29,10 +29,10 @@ SQL;
             $connection->executeStatement($sql);
 
             $keyExists = $connection->fetchOne(
-                "SELECT COUNT(*) FROM information_schema.STATISTICS
+                'SELECT COUNT(*) FROM information_schema.STATISTICS
                 WHERE TABLE_SCHEMA = DATABASE()
-                AND TABLE_NAME = 'bepo_turbo_suggest_target'
-                AND INDEX_NAME = 'fk.bepo_turbo_suggest_target.cms_page_id'"
+                AND TABLE_NAME = \'bepo_turbo_suggest_target\'
+                AND INDEX_NAME = \'fk.bepo_turbo_suggest_target.cms_page_id\''
             );
 
             if ($keyExists) {
