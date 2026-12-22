@@ -1,10 +1,10 @@
 # Turbo-Suchvorschläge
 
-Verbessere dein Shopware-Sucherlebnis, indem du Kategorien und Landing Pages prominent in den Suchvorschlägen anzeigst und deinen Kunden so die Suche nach dem Gewünschten erleichterst.
+Verbessere dein Shopware-Sucherlebnis, indem du Kategorien, Landing Pages und Produkte prominent in den Suchvorschlägen anzeigst und deinen Kunden so die Suche nach dem Gewünschten erleichterst.
 
 ## Was macht dieses Plugin?
 
-Wenn Kunden die Suchfunktion deines Shops nutzen, sehen sie normalerweise nur Produktvorschläge. Mit **Turbo-Suchvorschläge** kannst du auch relevante **Kategorien** und **Landing Pages** prominent oben im Such-Dropdown anzeigen.
+Wenn Kunden die Suchfunktion deines Shops nutzen, sehen sie normalerweise nur Produktvorschläge. Mit **Turbo-Suchvorschläge** kannst du auch relevante **Kategorien**, **Landing Pages** und ausgewählte **Produkte** prominent oben im Such-Dropdown anzeigen.
 
 ### Beispiel
 
@@ -12,14 +12,16 @@ Dein Kunde tippt "hem" in die Suchleiste:
 - **Ohne dieses Plugin**: Zeigt nur Produktergebnisse an
 - **Mit diesem Plugin**: Zeigt deine Kategorie "Hemden" prominent oben an, gefolgt von Produktvorschlägen
 
-Dies hilft Kunden, direkt zur richtigen Kategorie oder Landing Page zu navigieren, verbessert ihr Einkaufserlebnis und erhöht die Conversion-Rate.
+Dies hilft Kunden, direkt zur richtigen Kategorie, zur Landing Page oder zum Produkt zu navigieren, verbessert ihr Einkaufserlebnis und erhöht die Conversion-Rate.
 
 ## Funktionen
 
 - Kategorien in Suchvorschlägen anzeigen
 - Landing Pages in Suchvorschlägen anzeigen
+- Ausgewählte Produkte in Suchvorschlägen anzeigen
+- Optionales Anzeigebild für jedes Ziel
 - Vollständig übersetzbare Titel und Teaser-Texte
-- Intelligente Suchlogik (exakte Übereinstimmung und Präfix-Übereinstimmung)
+- Automatische Präfix-Suche (Vorschläge erscheinen schon während der Eingabe)
 - Prioritätsbasierte Sortierung (wichtigste Ergebnisse zuerst anzeigen)
 - Verkaufskanal-spezifische Konfiguration
 - Sprachspezifische Suchbegriffe
@@ -61,17 +63,18 @@ In deiner Shopware-Administration navigierst du zu:
 
 ### 2. Such-Ziel erstellen
 
-Klicke auf **"Neues Ziel hinzufügen"** und konfiguriere:
+Klicke auf **"Neues Ziel hinzufügen"** (nur in der Standard-Systemsprache möglich) und konfiguriere:
 
-- **Titel** (optional): Überschreibt den in den Vorschlägen angezeigten Kategorie- oder Landing Page-Namen
+- **Titel** (optional): Überschreibt den in den Vorschlägen angezeigten Namen der Kategorie, der Landing Page oder des Produkts
 - **Teaser-Text** (optional): Fügt eine kurze Beschreibung unter dem Titel hinzu
-- **Kategorie ODER Landing Page**: Wähle entweder eine Kategorie oder eine Landing Page (nicht beides)
+- **Anzeigebild** (optional): Bild, das neben dem Vorschlag angezeigt wird
+- **Kategorie, Landing Page ODER Produkt**: Wähle genau eine der drei Möglichkeiten
 - **Verkaufskanal**: Wähle aus, für welchen Verkaufskanal dieses Ziel gilt
 - **Priorität**: Höhere Zahlen erscheinen zuerst in den Suchergebnissen (z.B. 100 vor 50)
 
 ### 3. Suchbegriffe hinzufügen
 
-Nach dem Speichern deines Ziels wechselst du zum Tab **"Suchbegriffe"**:
+Nach dem Speichern deines Ziels scrollst du zum Abschnitt **"Suchbegriffe"**:
 
 1. Klicke auf **"Suchbegriff hinzufügen"**
 2. Gib den Suchbegriff ein (z.B. "hemden", "herren", "socken")
@@ -91,14 +94,14 @@ Sowohl das Ziel (Titel und Teaser-Text) als auch die Suchbegriffe unterstützen 
 
 ## Wie die Suchlogik funktioniert
 
-Das Plugin verwendet ein intelligentes zweistufiges Übereinstimmungssystem:
+Ein Ziel wird angezeigt, wenn einer seiner Suchbegriffe mit der Kundeneingabe **beginnt**. Eine exakte Übereinstimmung zählt ebenfalls, wird aber nicht bevorzugt.
 
-1. **Exakte Übereinstimmung (Priorität 1)**: Wenn ein Suchbegriff exakt mit der Kundeneingabe übereinstimmt, wird dieses Ziel angezeigt
-2. **Präfix-Übereinstimmung (Priorität 2)**: Wenn keine exakte Übereinstimmung existiert, sucht das Plugin nach Begriffen, die mit der Kundeneingabe beginnen
+- Die Eingabe "hem" findet die Suchbegriffe "hemd" und "hemden"
+- Die Eingabe "hemden" findet den Suchbegriff "hemd" **nicht**, da die Eingabe länger als der Suchbegriff ist
 
-Wenn mehrere Ziele übereinstimmen:
-- Ziele mit dem **kürzesten übereinstimmenden Begriff** werden bevorzugt
-- Ergebnisse werden nach **Priorität** sortiert (höchste zuerst)
+Berücksichtigt werden nur **aktive** Suchbegriffe in der aktuellen Sprache des Kunden und nur Ziele, die dem aktuellen Verkaufskanal zugeordnet sind.
+
+Wenn mehrere Ziele übereinstimmen, werden alle angezeigt, sortiert nach **Priorität** (höchste zuerst).
 
 ## Beispiele
 
@@ -146,7 +149,7 @@ Wenn mehrere Ziele übereinstimmen:
 
 ## Voraussetzungen
 
-- Shopware 6.6.0 oder höher
+- Shopware 6.6.10 oder höher (6.6.x) oder Shopware 6.7.x
 
 ## Support
 

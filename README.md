@@ -1,10 +1,10 @@
 # Turbo Search Suggests
 
-Enhance your Shopware search experience by displaying categories and landing pages prominently in the search suggestions, making it easier for customers to find what they're looking for.
+Enhance your Shopware search experience by displaying categories, landing pages and products prominently in the search suggestions, making it easier for customers to find what they're looking for.
 
 ## What does this plugin do?
 
-When customers use your shop's search function, they typically only see product suggestions. With **Turbo Search Suggests**, you can also show relevant **categories** and **landing pages** at the top of the search dropdown.
+When customers use your shop's search function, they typically only see product suggestions. With **Turbo Search Suggests**, you can also show relevant **categories**, **landing pages** and hand-picked **products** at the top of the search dropdown.
 
 ### Example
 
@@ -12,14 +12,16 @@ Your customer types "shi" into the search bar:
 - **Without this plugin**: Only shows product results
 - **With this plugin**: Shows your "Shirts" category prominently at the top, followed by product suggestions
 
-This helps customers navigate directly to the right category or landing page, improving their shopping experience and increasing conversion rates.
+This helps customers navigate directly to the right category, landing page or product, improving their shopping experience and increasing conversion rates.
 
 ## Features
 
 - Display categories in search suggestions
 - Display landing pages in search suggestions
+- Display selected products in search suggestions
+- Optional display image for each target
 - Fully translatable titles and teaser texts
-- Smart search matching (exact match and prefix match)
+- Automatic prefix matching (suggestions appear while the customer is typing)
 - Priority-based sorting (show most important results first)
 - Sales channel specific configuration
 - Language-specific search terms
@@ -61,17 +63,18 @@ In your Shopware Administration, navigate to:
 
 ### 2. Create a Search Target
 
-Click **"Add new target"** and configure:
+Click **"Add new target"** (only available in the system default language) and configure:
 
-- **Title** (optional): Override the category or landing page name shown in suggestions
+- **Title** (optional): Override the category, landing page or product name shown in suggestions
 - **Teaser Text** (optional): Add a short description below the title
-- **Category OR Landing Page**: Select either a category or a landing page (not both)
+- **Display Image** (optional): Image shown next to the suggestion
+- **Category, Landing Page OR Product**: Select exactly one of the three
 - **Sales Channel**: Choose which sales channel this target applies to
 - **Priority**: Higher numbers appear first in search results (e.g., 100 appears before 50)
 
 ### 3. Add Search Terms
 
-After saving your target, switch to the **"Search Terms"** tab:
+After saving your target, scroll to the **"Search Terms"** section:
 
 1. Click **"Add search term"**
 2. Enter the search term (e.g., "shirts", "mens", "socks")
@@ -91,14 +94,14 @@ Both the target (title and teaser text) and search terms support multiple langua
 
 ## How Search Matching Works
 
-The plugin uses a smart two-tier matching system:
+A target is shown when one of its search terms **starts with** the customer's input. An exact match counts as well, but gets no special treatment.
 
-1. **Exact Match (Priority 1)**: If a search term exactly matches the customer's input, that target is shown
-2. **Prefix Match (Priority 2)**: If no exact match exists, the plugin looks for terms that start with the customer's input
+- The input "shi" finds the search terms "shirt" and "shirts"
+- The input "shirts" does **not** find the search term "shirt", because the input is longer than the term
 
-When multiple targets match:
-- Targets with the **shortest matching term** are preferred
-- Results are sorted by **priority** (highest first)
+Only **active** search terms in the customer's current language are considered, and only targets assigned to the current sales channel.
+
+When multiple targets match, all of them are shown, sorted by **priority** (highest first).
 
 ## Examples
 
@@ -146,7 +149,7 @@ When multiple targets match:
 
 ## Requirements
 
-- Shopware 6.6.0 or higher
+- Shopware 6.6.10 or higher (6.6.x), or Shopware 6.7.x
 
 ## Support
 
