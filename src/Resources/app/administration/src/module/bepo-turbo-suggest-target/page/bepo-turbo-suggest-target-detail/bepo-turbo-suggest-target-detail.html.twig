@@ -18,9 +18,8 @@
 
                 <sw-button-process
                     :isLoading="isLoading"
-                    :processSuccess="isSaveSuccessful"
+                    v-model:process-success="isSaveSuccessful"
                     variant="primary"
-                    @process-finish="isSaveSuccessful = false"
                     @click="onSave">
                     {{ $tc('bepo-turbo-suggest.detail.buttonSave') }}
                 </sw-button-process>
@@ -138,6 +137,14 @@
                                         numberType="int">
                                     </sw-number-field>
                                 {% endblock %}
+
+                                {% block bepo_turbo_suggest_target_detail_match_page_name_field %}
+                                    <sw-switch-field
+                                        v-model:value="searchTarget.matchPageName"
+                                        :label="$tc('bepo-turbo-suggest.detail.labelMatchPageName')"
+                                        :helpText="$tc('bepo-turbo-suggest.detail.helpTextMatchPageName')">
+                                    </sw-switch-field>
+                                {% endblock %}
                             </sw-container>
                         </sw-card>
                     {% endblock %}
@@ -165,6 +172,12 @@
                                     :showSelection="false"
                                     :showSettings="false"
                                     :isLoading="isLoading">
+
+                                    {% block bepo_turbo_suggest_target_detail_search_terms_grid_column_language %}
+                                        <template #column-language.name="{ item }">
+                                            {{ item.language ? item.language.name : $tc('bepo-turbo-suggest.detail.allLanguages') }}
+                                        </template>
+                                    {% endblock %}
 
                                     {% block bepo_turbo_suggest_target_detail_search_terms_grid_column_active %}
                                         <template #column-active="{ item }">
@@ -210,7 +223,7 @@
                 {% block bepo_turbo_suggest_target_detail_term_modal %}
                     <sw-modal
                         v-if="showTermModal && currentTerm"
-                        :title="currentTerm.id ? $tc('bepo-turbo-suggest.detail.titleEditTerm') : $tc('bepo-turbo-suggest.detail.titleAddTerm')"
+                        :title="currentTerm.isNew() ? $tc('bepo-turbo-suggest.detail.titleAddTerm') : $tc('bepo-turbo-suggest.detail.titleEditTerm')"
                         @modal-close="onCancelTerm">
 
                         <sw-text-field
@@ -224,8 +237,9 @@
                             v-model:value="currentTerm.languageId"
                             entity="language"
                             :label="$tc('bepo-turbo-suggest.detail.labelTermLanguage')"
-                            :placeholder="$tc('bepo-turbo-suggest.detail.placeholderTermLanguage')"
-                            required>
+                            :placeholder="$tc('bepo-turbo-suggest.detail.allLanguages')"
+                            :helpText="$tc('bepo-turbo-suggest.detail.helpTextTermLanguage')"
+                            show-clearable-button>
                         </sw-entity-single-select>
 
                         <sw-switch-field

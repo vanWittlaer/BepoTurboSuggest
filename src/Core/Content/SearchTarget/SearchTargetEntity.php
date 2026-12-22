@@ -30,6 +30,8 @@ class SearchTargetEntity extends Entity
 
     protected int $priority = 0;
 
+    protected bool $matchPageName = false;
+
     protected ?CategoryEntity $category = null;
 
     protected ?LandingPageEntity $landingPage = null;
@@ -47,6 +49,16 @@ class SearchTargetEntity extends Entity
     protected ?string $title = null;
 
     protected ?string $teaserText = null;
+
+    public function isMatchPageName(): bool
+    {
+        return $this->matchPageName;
+    }
+
+    public function setMatchPageName(bool $matchPageName): void
+    {
+        $this->matchPageName = $matchPageName;
+    }
 
     public function getTranslations(): ?SearchTargetTranslationCollection
     {

@@ -124,6 +124,7 @@ Component.register('bepo-turbo-suggest-target-detail', {
                 const context = Shopware.Context.api;
                 this.searchTarget = this.searchTargetRepository.create(context);
                 this.searchTarget.priority = 0;
+                this.searchTarget.matchPageName = true;
                 this.isLoading = false;
                 return;
             }
@@ -152,7 +153,9 @@ Component.register('bepo-turbo-suggest-target-detail', {
                     this.isLoading = false;
 
                     if (this.isCreateMode) {
-                        this.$router.push({ name: 'bepo.turbo.suggest.target.detail', params: { id: this.searchTarget.id } });
+                        // Reload once the route has the id, otherwise the next save would try to create the target again
+                        this.$router.push({ name: 'bepo.turbo.suggest.target.detail', params: { id: this.searchTarget.id } })
+                            .then(() => this.loadEntityData());
                         return;
                     }
 
@@ -187,10 +190,28 @@ Component.register('bepo-turbo-suggest-target-detail', {
             this.showTermModal = true;
         },
 
+        // The unique key in the database does not cover terms without a language (NULL)
+        isDuplicateTerm(term) {
+            const normalize = (value) => value.trim().toLowerCase();
+
+            return this.searchTarget.searchTerms.some((other) => {
+                return other.id !== term.id
+                    && normalize(other.term) === normalize(term.term)
+                    && (other.languageId ?? null) === (term.languageId ?? null);
+            });
+        },
+
         onSaveTerm() {
-            if (!this.currentTerm.term || !this.currentTerm.languageId) {
+            if (!this.currentTerm.term) {
                 this.createNotificationError({
                     message: this.$tc('bepo-turbo-suggest.detail.errorTermRequired')
+                });
+                return;
+            }
+
+            if (this.isDuplicateTerm(this.currentTerm)) {
+                this.createNotificationError({
+                    message: this.$tc('bepo-turbo-suggest.detail.errorTermDuplicate')
                 });
                 return;
             }

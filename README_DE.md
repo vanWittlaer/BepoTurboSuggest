@@ -21,10 +21,11 @@ Dies hilft Kunden, direkt zur richtigen Kategorie, zur Landing Page oder zum Pro
 - Ausgewählte Produkte in Suchvorschlägen anzeigen
 - Optionales Anzeigebild für jedes Ziel
 - Vollständig übersetzbare Titel und Teaser-Texte
+- Seitenname automatisch als Suchbegriff verwenden, ganz ohne manuelle Suchbegriffe
 - Automatische Präfix-Suche (Vorschläge erscheinen schon während der Eingabe)
 - Prioritätsbasierte Sortierung (wichtigste Ergebnisse zuerst anzeigen)
 - Verkaufskanal-spezifische Konfiguration
-- Sprachspezifische Suchbegriffe
+- Suchbegriffe für alle Sprachen oder für eine bestimmte Sprache
 - Aktiv/Inaktiv-Umschalter für einzelne Suchbegriffe
 - Benutzerfreundliche Administrationsoberfläche
 
@@ -71,14 +72,15 @@ Klicke auf **"Neues Ziel hinzufügen"** (nur in der Standard-Systemsprache mögl
 - **Kategorie, Landing Page ODER Produkt**: Wähle genau eine der drei Möglichkeiten
 - **Verkaufskanal**: Wähle aus, für welchen Verkaufskanal dieses Ziel gilt
 - **Priorität**: Höhere Zahlen erscheinen zuerst in den Suchergebnissen (z.B. 100 vor 50)
+- **Seitenname als Suchbegriff verwenden**: Zeigt das Ziel auch an, wenn Kunden den Anfang des Namens der Kategorie, der Landing Page oder des Produkts in ihrer Sprache eingeben. Bei neuen Zielen standardmäßig aktiviert
 
-### 3. Suchbegriffe hinzufügen
+### 3. Suchbegriffe hinzufügen (optional)
 
-Nach dem Speichern deines Ziels scrollst du zum Abschnitt **"Suchbegriffe"**:
+Wenn der Seitenname nicht ausreicht, zum Beispiel für Synonyme, ergänzt du eigene Suchbegriffe. Nach dem Speichern deines Ziels scrollst du zum Abschnitt **"Suchbegriffe"**:
 
 1. Klicke auf **"Suchbegriff hinzufügen"**
 2. Gib den Suchbegriff ein (z.B. "hemden", "herren", "socken")
-3. Wähle die Sprache
+3. Wähle eine Sprache (optional): Ohne Sprache gilt der Begriff in allen Sprachen
 4. Schalte **"Aktiv"** ein/aus
 5. Speichern
 
@@ -89,17 +91,17 @@ Nach dem Speichern deines Ziels scrollst du zum Abschnitt **"Suchbegriffe"**:
 Sowohl das Ziel (Titel und Teaser-Text) als auch die Suchbegriffe unterstützen mehrere Sprachen:
 
 - Verwende den **Sprachumschalter** in der oberen Leiste, um Übersetzungen hinzuzufügen
-- Erstelle Suchbegriffe für jede Sprache, die dein Shop unterstützt
+- Lass die Sprache eines Suchbegriffs leer, um ihn in allen Sprachen zu verwenden, oder erstelle eigene Begriffe pro Sprache
 - Übersetzungen werden automatisch basierend auf der vom Kunden gewählten Sprache angezeigt
 
 ## Wie die Suchlogik funktioniert
 
-Ein Ziel wird angezeigt, wenn einer seiner Suchbegriffe mit der Kundeneingabe **beginnt**. Eine exakte Übereinstimmung zählt ebenfalls, wird aber nicht bevorzugt.
+Ein Ziel wird angezeigt, wenn einer seiner Suchbegriffe mit der Kundeneingabe **beginnt**. Ist **Seitenname als Suchbegriff verwenden** aktiviert, wird auch der Name der Kategorie, der Landing Page oder des Produkts wie ein Suchbegriff behandelt. Eine exakte Übereinstimmung zählt ebenfalls, wird aber nicht bevorzugt.
 
 - Die Eingabe "hem" findet die Suchbegriffe "hemd" und "hemden"
 - Die Eingabe "hemden" findet den Suchbegriff "hemd" **nicht**, da die Eingabe länger als der Suchbegriff ist
 
-Berücksichtigt werden nur **aktive** Suchbegriffe in der aktuellen Sprache des Kunden und nur Ziele, die dem aktuellen Verkaufskanal zugeordnet sind.
+Berücksichtigt werden nur **aktive** Suchbegriffe ohne Sprache oder in der aktuellen Sprache des Kunden und nur Ziele, die dem aktuellen Verkaufskanal zugeordnet sind.
 
 Wenn mehrere Ziele übereinstimmen, werden alle angezeigt, sortiert nach **Priorität** (höchste zuerst).
 
@@ -144,7 +146,7 @@ Wenn mehrere Ziele übereinstimmen, werden alle angezeigt, sortiert nach **Prior
 1. **Verwende aussagekräftige Prioritäten**: Reserviere hohe Zahlen (100+) für deine wichtigsten Kategorien oder Aktionen
 2. **Verwende vollständige Wörter als Suchbegriffe**: Das Plugin findet Präfixe automatisch, sodass "hemden" mit "hem", "hemd", "hemde" usw. übereinstimmt. Füge nur separate Begriffe für unterschiedliche Wortvariationen hinzu (z.B. "hemden" und "t-shirts")
 3. **Halte Teaser-Texte kurz**: Ein Satz ist normalerweise ausreichend
-4. **Teste in mehreren Sprachen**: Stelle sicher, dass jede Sprache entsprechende Suchbegriffe hat
+4. **Teste in mehreren Sprachen**: Stelle sicher, dass Seitennamen übersetzt sind und jede Sprache entsprechende Suchbegriffe hat
 5. **Nutze den Aktiv-Umschalter**: Deaktiviere Suchbegriffe für saisonale Kampagnen vorübergehend, ohne sie zu löschen
 
 ## Voraussetzungen

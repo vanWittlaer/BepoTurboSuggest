@@ -47,6 +47,8 @@
             "placeholderProduct": "Select a product...",
             "placeholderSalesChannel": "Select a sales channel...",
             "helpTextPriority": "Higher priority = higher in the list",
+            "labelMatchPageName": "Use page name as search term",
+            "helpTextMatchPageName": "Also shows this target when the customer types the beginning of the category, landing page or product name in their language. No search terms are needed for this.",
             "helpTextTitle": "Optional: Overrides the category, landing page or product name in search suggestions",
             "helpTextCategory": "Select a category, landing page OR product (mutually exclusive)",
             "helpTextLandingPage": "Select a landing page, category OR product (mutually exclusive)",
@@ -65,11 +67,13 @@
             "labelTermLanguage": "Language",
             "labelTermActive": "Active",
             "placeholderTermValue": "e.g. shi, t-sh, shirt...",
-            "placeholderTermLanguage": "Select a language...",
-            "errorTermRequired": "Search term and language are required",
+            "allLanguages": "All languages",
+            "helpTextTermLanguage": "Optional: Without a language, the search term matches in all languages",
+            "errorTermRequired": "Please enter a search term",
+            "errorTermDuplicate": "This search term already exists for the selected language",
             "errorSaveTargetFirst": "Please save the search target first before adding search terms",
             "successTermSaved": "Search term saved successfully",
-            "emptyStateText": "No search terms available. Click \"Add search term\" to create a new term."
+            "emptyStateText": "No additional search terms available. Click \"Add search term\" to create a new term."
         }
     }
 }

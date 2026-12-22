@@ -15,7 +15,7 @@ class SearchTermEntity extends Entity
 
     protected string $term;
 
-    protected string $languageId;
+    protected ?string $languageId = null;
 
     protected bool $active = true;
 
@@ -43,12 +43,12 @@ class SearchTermEntity extends Entity
         $this->term = $term;
     }
 
-    public function getLanguageId(): string
+    public function getLanguageId(): ?string
     {
         return $this->languageId;
     }
 
-    public function setLanguageId(string $languageId): void
+    public function setLanguageId(?string $languageId): void
     {
         $this->languageId = $languageId;
     }

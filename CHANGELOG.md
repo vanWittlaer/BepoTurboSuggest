@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Option "Use page name as search term": targets are also found by the beginning of their category, landing page or product name in the customer's language, without maintaining search terms. Enabled by default for new targets, disabled for existing ones
+
+### Changed
+- The language of a search term is now optional. Search terms without a language match in all languages
+- Updated READMEs and plugin descriptions to the current behavior
+
+### Fixed
+- Save button of a search target no longer stays on the checkmark after saving
+- Changes made right after creating a search target, without reloading the page, are now saved
+- Dialog for new search terms now shows the title "Add search term"
+- Saving a duplicate search term for the same language now shows a clear message
+
 ## [0.1.3] - 2026-12-22
 
 ### Changed

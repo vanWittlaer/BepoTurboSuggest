@@ -8,22 +8,26 @@ use Bepo\TurboSuggest\Core\Content\SearchTerm\SearchTermEntity;
 use Bepo\TurboSuggest\Service\SearchTargetLoader;
 use PHPUnit\Framework\TestCase;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\EntitySearchResult;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\OrFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\PrefixFilter;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 
 class SearchTargetLoaderTest extends TestCase
 {
     private EntityRepository $termRepository;
+    private EntityRepository $targetRepository;
     private SearchTargetLoader $loader;
 
     protected function setUp(): void
     {
         $this->termRepository = $this->createMock(EntityRepository::class);
-        $this->loader = new SearchTargetLoader($this->termRepository);
+        $this->targetRepository = $this->createMock(EntityRepository::class);
+        $this->loader = new SearchTargetLoader($this->termRepository, $this->targetRepository);
     }
 
     public function testLoadMatchingTargetsWithEmptySearchTerm(): void
@@ -39,12 +43,7 @@ class SearchTargetLoaderTest extends TestCase
     public function testLoadMatchingTargetsWithPrefixMatch(): void
     {
         $searchTerm = 'shi';
-        $salesChannelContext = $this->createMock(SalesChannelContext::class);
-        $salesChannelContext->method('getSalesChannelId')->willReturn('sales-channel-id');
-
-        $context = $this->createMock(Context::class);
-        $context->method('getLanguageId')->willReturn('language-id');
-        $salesChannelContext->method('getContext')->willReturn($context);
+        $salesChannelContext = $this->createSalesChannelContext();
 
         $target1 = new SearchTargetEntity();
         $target1->setId('target-1');
@@ -64,8 +63,7 @@ class SearchTargetLoaderTest extends TestCase
         $term2->setTerm('shine');
         $term2->setSearchTarget($target2);
 
-        $searchResult = $this->createMock(EntitySearchResult::class);
-        $searchResult->method('getIterator')->willReturn(new \ArrayIterator([$term1, $term2]));
+        $searchResult = $this->createSearchResult([$term1, $term2]);
 
         $this->termRepository
             ->expects(static::once())
@@ -104,12 +102,7 @@ class SearchTargetLoaderTest extends TestCase
     public function testLoadMatchingTargetsSortsByPriority(): void
     {
         $searchTerm = 'test';
-        $salesChannelContext = $this->createMock(SalesChannelContext::class);
-        $salesChannelContext->method('getSalesChannelId')->willReturn('sales-channel-id');
-
-        $context = $this->createMock(Context::class);
-        $context->method('getLanguageId')->willReturn('language-id');
-        $salesChannelContext->method('getContext')->willReturn($context);
+        $salesChannelContext = $this->createSalesChannelContext();
 
         $lowPriorityTarget = new SearchTargetEntity();
         $lowPriorityTarget->setId('target-1');
@@ -129,8 +122,7 @@ class SearchTargetLoaderTest extends TestCase
         $term2->setTerm('test2');
         $term2->setSearchTarget($highPriorityTarget);
 
-        $searchResult = $this->createMock(EntitySearchResult::class);
-        $searchResult->method('getIterator')->willReturn(new \ArrayIterator([$term1, $term2]));
+        $searchResult = $this->createSearchResult([$term1, $term2]);
 
         $this->termRepository
             ->method('search')
@@ -149,15 +141,9 @@ class SearchTargetLoaderTest extends TestCase
     public function testLoadMatchingTargetsWithNoMatches(): void
     {
         $searchTerm = 'nonexistent';
-        $salesChannelContext = $this->createMock(SalesChannelContext::class);
-        $salesChannelContext->method('getSalesChannelId')->willReturn('sales-channel-id');
+        $salesChannelContext = $this->createSalesChannelContext();
 
-        $context = $this->createMock(Context::class);
-        $context->method('getLanguageId')->willReturn('language-id');
-        $salesChannelContext->method('getContext')->willReturn($context);
-
-        $searchResult = $this->createMock(EntitySearchResult::class);
-        $searchResult->method('getIterator')->willReturn(new \ArrayIterator([]));
+        $searchResult = $this->createSearchResult([]);
 
         $this->termRepository
             ->expects(static::once())
@@ -173,15 +159,9 @@ class SearchTargetLoaderTest extends TestCase
     public function testLoadMatchingTargetsFiltersActiveTermsOnly(): void
     {
         $searchTerm = 'test';
-        $salesChannelContext = $this->createMock(SalesChannelContext::class);
-        $salesChannelContext->method('getSalesChannelId')->willReturn('sales-channel-id');
+        $salesChannelContext = $this->createSalesChannelContext();
 
-        $context = $this->createMock(Context::class);
-        $context->method('getLanguageId')->willReturn('language-id');
-        $salesChannelContext->method('getContext')->willReturn($context);
-
-        $searchResult = $this->createMock(EntitySearchResult::class);
-        $searchResult->method('getIterator')->willReturn(new \ArrayIterator([]));
+        $searchResult = $this->createSearchResult([]);
 
         $this->termRepository
             ->expects(static::once())
@@ -210,4 +190,107 @@ class SearchTargetLoaderTest extends TestCase
         $this->loader->loadMatchingTargets($searchTerm, $salesChannelContext);
     }
 
+    public function testTermsWithoutLanguageMatchInEveryLanguage(): void
+    {
+        $this->termRepository
+            ->expects(static::once())
+            ->method('search')
+            ->with(
+                static::callback(static function (Criteria $criteria) {
+                    foreach ($criteria->getFilters() as $filter) {
+                        if (!$filter instanceof OrFilter) {
+                            continue;
+                        }
+
+                        $languages = array_map(
+                            static fn (EqualsFilter $query) => [$query->getField(), $query->getValue()],
+                            $filter->getQueries()
+                        );
+
+                        return $languages === [['languageId', 'language-id'], ['languageId', null]];
+                    }
+
+                    return false;
+                }),
+                static::anything()
+            )
+            ->willReturn($this->createSearchResult([]));
+
+        $this->loader->loadMatchingTargets('test', $this->createSalesChannelContext());
+    }
+
+    public function testPageNameMatchingOnlyConsidersEnabledTargetsOfTheSalesChannel(): void
+    {
+        $this->targetRepository
+            ->expects(static::once())
+            ->method('search')
+            ->with(
+                static::callback(static function (Criteria $criteria) {
+                    $equals = [];
+                    $prefixes = [];
+
+                    foreach ($criteria->getFilters() as $filter) {
+                        if ($filter instanceof EqualsFilter) {
+                            $equals[$filter->getField()] = $filter->getValue();
+                        }
+                        if ($filter instanceof OrFilter) {
+                            foreach ($filter->getQueries() as $query) {
+                                $prefixes[$query->getField()] = $query->getValue();
+                            }
+                        }
+                    }
+
+                    return $equals === ['matchPageName' => true, 'salesChannelId' => 'sales-channel-id']
+                        && $prefixes === ['category.name' => 'shi', 'landingPage.name' => 'shi', 'product.name' => 'shi'];
+                }),
+                static::anything()
+            )
+            ->willReturn($this->createSearchResult([]));
+
+        $this->loader->loadMatchingTargets('shi', $this->createSalesChannelContext());
+    }
+
+    public function testTermAndPageNameMatchesAreMergedWithoutDuplicatesAndSorted(): void
+    {
+        $both = new SearchTargetEntity();
+        $both->setId('target-both');
+        $both->setPriority(10);
+
+        $nameOnly = new SearchTargetEntity();
+        $nameOnly->setId('target-name');
+        $nameOnly->setPriority(20);
+
+        $term = new SearchTermEntity();
+        $term->setId('term-1');
+        $term->setTerm('shirt');
+        $term->setSearchTarget($both);
+
+        $this->termRepository->method('search')->willReturn($this->createSearchResult([$term]));
+        $this->targetRepository->method('search')->willReturn($this->createSearchResult([$both, $nameOnly]));
+
+        $result = $this->loader->loadMatchingTargets('shi', $this->createSalesChannelContext());
+
+        static::assertSame(['target-name', 'target-both'], array_values($result->getIds()));
+    }
+
+    private function createSalesChannelContext(): SalesChannelContext
+    {
+        $context = $this->createMock(Context::class);
+        $context->method('getLanguageId')->willReturn('language-id');
+
+        $salesChannelContext = $this->createMock(SalesChannelContext::class);
+        $salesChannelContext->method('getSalesChannelId')->willReturn('sales-channel-id');
+        $salesChannelContext->method('getContext')->willReturn($context);
+
+        return $salesChannelContext;
+    }
+
+    private function createSearchResult(array $entities): EntitySearchResult
+    {
+        $searchResult = $this->createMock(EntitySearchResult::class);
+        $searchResult->method('getIterator')->willReturn(new \ArrayIterator($entities));
+        $searchResult->method('getEntities')->willReturn(new EntityCollection($entities));
+
+        return $searchResult;
+    }
 }

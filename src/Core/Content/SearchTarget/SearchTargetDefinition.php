@@ -9,6 +9,7 @@ use Shopware\Core\Content\LandingPage\LandingPageDefinition;
 use Shopware\Core\Content\Media\MediaDefinition;
 use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\BoolField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\FkField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\ApiAware;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
@@ -56,6 +57,7 @@ class SearchTargetDefinition extends EntityDefinition
             (new FkField('sales_channel_id', 'salesChannelId', SalesChannelDefinition::class))->addFlags(new Required(), new ApiAware()),
 
             (new IntField('priority', 'priority'))->addFlags(new ApiAware()),
+            (new BoolField('match_page_name', 'matchPageName'))->addFlags(new ApiAware()),
 
             (new TranslatedField('title'))->addFlags(new ApiAware()),
             (new TranslatedField('teaserText'))->addFlags(new ApiAware()),

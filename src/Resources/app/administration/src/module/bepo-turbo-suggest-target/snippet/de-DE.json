@@ -47,6 +47,8 @@
             "placeholderProduct": "Wähle ein Produkt...",
             "placeholderSalesChannel": "Wähle einen Verkaufskanal...",
             "helpTextPriority": "Höhere Priorität = weiter oben in der Liste",
+            "labelMatchPageName": "Seitenname als Suchbegriff verwenden",
+            "helpTextMatchPageName": "Zeigt dieses Ziel auch an, wenn der Kunde den Anfang des Namens der Kategorie, der Landing Page oder des Produkts in seiner Sprache eingibt. Dafür sind keine Suchbegriffe nötig.",
             "helpTextTitle": "Optional: Überschreibt den Namen der Kategorie, Landing Page oder des Produkts in den Suchvorschlägen",
             "helpTextCategory": "Wähle eine Kategorie, Landing Page ODER Produkt (gegenseitig ausschließend)",
             "helpTextLandingPage": "Wähle eine Landing Page, Kategorie ODER Produkt (gegenseitig ausschließend)",
@@ -65,11 +67,13 @@
             "labelTermLanguage": "Sprache",
             "labelTermActive": "Aktiv",
             "placeholderTermValue": "z.B. shi, t-sh, hemden...",
-            "placeholderTermLanguage": "Wähle eine Sprache...",
-            "errorTermRequired": "Suchbegriff und Sprache sind erforderlich",
+            "allLanguages": "Alle Sprachen",
+            "helpTextTermLanguage": "Optional: Ohne Sprache gilt der Suchbegriff in allen Sprachen",
+            "errorTermRequired": "Bitte gib einen Suchbegriff ein",
+            "errorTermDuplicate": "Dieser Suchbegriff ist für die gewählte Sprache bereits vorhanden",
             "errorSaveTargetFirst": "Bitte speichere zuerst das Such-Ziel, bevor du Suchbegriffe hinzufügst",
             "successTermSaved": "Suchbegriff erfolgreich gespeichert",
-            "emptyStateText": "Keine Suchbegriffe vorhanden. Klicke auf \"Suchbegriff hinzufügen\", um einen neuen Begriff anzulegen."
+            "emptyStateText": "Keine zusätzlichen Suchbegriffe vorhanden. Klicke auf \"Suchbegriff hinzufügen\", um einen neuen Begriff anzulegen."
         }
     }
 }

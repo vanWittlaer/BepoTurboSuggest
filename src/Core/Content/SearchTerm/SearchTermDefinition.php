@@ -41,7 +41,7 @@ class SearchTermDefinition extends EntityDefinition
 
             (new FkField('search_target_id', 'searchTargetId', SearchTargetDefinition::class))->addFlags(new Required(), new ApiAware()),
             (new StringField('term', 'term'))->addFlags(new Required(), new ApiAware()),
-            (new FkField('language_id', 'languageId', LanguageDefinition::class))->addFlags(new Required(), new ApiAware()),
+            (new FkField('language_id', 'languageId', LanguageDefinition::class))->addFlags(new ApiAware()),
 
             (new BoolField('active', 'active'))->addFlags(new ApiAware()),
 

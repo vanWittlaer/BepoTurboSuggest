@@ -21,10 +21,11 @@ This helps customers navigate directly to the right category, landing page or pr
 - Display selected products in search suggestions
 - Optional display image for each target
 - Fully translatable titles and teaser texts
+- Use the page name as search term automatically, no manual search terms required
 - Automatic prefix matching (suggestions appear while the customer is typing)
 - Priority-based sorting (show most important results first)
 - Sales channel specific configuration
-- Language-specific search terms
+- Search terms for all languages or for a specific one
 - Active/inactive toggle for individual search terms
 - Easy-to-use administration interface
 
@@ -71,14 +72,15 @@ Click **"Add new target"** (only available in the system default language) and c
 - **Category, Landing Page OR Product**: Select exactly one of the three
 - **Sales Channel**: Choose which sales channel this target applies to
 - **Priority**: Higher numbers appear first in search results (e.g., 100 appears before 50)
+- **Use page name as search term**: Also shows the target when customers type the beginning of the category, landing page or product name in their language. Enabled by default for new targets
 
-### 3. Add Search Terms
+### 3. Add Search Terms (optional)
 
-After saving your target, scroll to the **"Search Terms"** section:
+If the page name is not enough, for example for synonyms, add your own search terms. After saving your target, scroll to the **"Search Terms"** section:
 
 1. Click **"Add search term"**
 2. Enter the search term (e.g., "shirts", "mens", "socks")
-3. Select the language
+3. Select a language (optional): without a language, the term matches in all languages
 4. Toggle **"Active"** on/off
 5. Save
 
@@ -89,17 +91,17 @@ After saving your target, scroll to the **"Search Terms"** section:
 Both the target (title and teaser text) and search terms support multiple languages:
 
 - Use the **language switcher** in the top bar to add translations
-- Create search terms for each language your shop supports
+- Leave the language of a search term empty to use it in all languages, or create separate terms per language
 - Translations are automatically displayed based on the customer's selected language
 
 ## How Search Matching Works
 
-A target is shown when one of its search terms **starts with** the customer's input. An exact match counts as well, but gets no special treatment.
+A target is shown when one of its search terms **starts with** the customer's input. If **Use page name as search term** is enabled, the name of the category, landing page or product is treated like a search term too. An exact match counts as well, but gets no special treatment.
 
 - The input "shi" finds the search terms "shirt" and "shirts"
 - The input "shirts" does **not** find the search term "shirt", because the input is longer than the term
 
-Only **active** search terms in the customer's current language are considered, and only targets assigned to the current sales channel.
+Only **active** search terms that have no language or match the customer's current language are considered, and only targets assigned to the current sales channel.
 
 When multiple targets match, all of them are shown, sorted by **priority** (highest first).
 
@@ -144,7 +146,7 @@ When multiple targets match, all of them are shown, sorted by **priority** (high
 1. **Use meaningful priorities**: Reserve high numbers (100+) for your most important categories or promotions
 2. **Use complete words as search terms**: The plugin matches prefixes automatically, so "shirts" will match "sh", "shi", "shirt", etc. Only add separate terms for different word variations (e.g., "shirts" and "t-shirts")
 3. **Keep teaser texts short**: One sentence is usually enough
-4. **Test in multiple languages**: Make sure each language has appropriate search terms
+4. **Test in multiple languages**: Make sure page names are translated and each language has appropriate search terms
 5. **Use the active toggle**: Temporarily disable search terms for seasonal campaigns without deleting them
 
 ## Requirements
